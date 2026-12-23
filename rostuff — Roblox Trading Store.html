@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rostuff — Roblox Trading Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0f0e13;
+      --bg-surface: #16141d;
+      --bg-elevated: #1e1b29;
+      --accent-purple: #6d28d9;
+      --accent-indigo: #4f46e5;
+      --accent-gold: #facc15;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #f4f4f6;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .gold-btn {
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      color: #141106;
+      font-weight: 800;
+      box-shadow: 0 4px 18px rgba(250, 204, 21, 0.25);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .gold-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .gold-btn:active { transform: translateY(0); }
+    .card-surface {
+      background: linear-gradient(180deg, rgba(26, 23, 36, 0.96) 0%, rgba(19, 17, 27, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card-surface:hover {
+      transform: translateY(-3px);
+      border-color: rgba(139, 92, 246, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0f0e13]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-3 sm:gap-4">
+      <a href="#top" id="logoReset" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#6d28d9] to-[#4f46e5] flex items-center justify-center font-black text-white text-lg shadow-lg shadow-purple-900/40">R</div>
+        <div class="leading-none">
+          <div class="font-black text-base tracking-tight text-white">rostuff</div>
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-purple-300/80">Roblox Store</div>
+        </div>
+      </a>
+
+      <div class="flex-1 max-w-xl relative">
+        <input id="searchInput" type="search" placeholder="მოძებნე MM2, Jailbreak, Adopt Me!, Pet Sim 99, Robux..." class="w-full h-10 pl-10 pr-4 rounded-xl bg-[#1a1724] border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-purple-500" />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" /><path d="m21 21-4.35-4.35" />
+        </svg>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="balanceBtn" class="h-10 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-xs font-bold text-emerald-300 transition" title="ბალანსის შევსება და ჩატი">+ 0.00 ₾</button>
+        <button id="ordersBtn" class="hidden items-center h-10 px-3 rounded-xl bg-[#1a1724] hover:bg-[#242033] border border-white/10 text-xs font-bold text-slate-200 transition">შეკვეთები</button>
+        <button id="accountBtn" class="h-10 px-3 rounded-xl bg-[#1a1724] hover:bg-[#242033] border border-white/10 text-xs font-bold text-white transition">შესვლა</button>
+        <button id="openCartBtn" class="h-10 px-3.5 rounded-xl gold-btn text-xs sm:text-sm flex items-center gap-2">
+          <span>კალათა</span>
+          <span id="cartCount" class="px-1.5 py-0.5 rounded-md bg-[#0f0e13] text-[#facc15] text-xs font-black">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="border-t border-white/5 bg-[#13111a]/95">
+      <div id="categoryNav" class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+    </nav>
+  </header>
+
+  <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+    <section class="relative overflow-hidden rounded-3xl border border-purple-500/25 bg-gradient-to-br from-[#23163d] via-[#171326] to-[#110f18] p-6 sm:p-10">
+      <div class="max-w-2xl relative z-10 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-400/30 text-xs font-semibold text-purple-200">
+          <span>Roblox Trading მაღაზია</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-[1.12]">
+          იყიდე <span class="text-[#facc15]">Roblox</span> ნივთები და Robux მარტივად
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl">
+          <strong>rostuff</strong> გთავაზობს მხოლოდ პოპულარულ Roblox trading თამაშებს — MM2, Jailbreak, Adopt Me!, Pet Simulator 99, Blox Fruits, Blade Ball და Robux.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#catalogSection" class="gold-btn px-5 py-3 rounded-xl text-sm">კატალოგის ნახვა</a>
+          <div class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#14121c]/90 border border-white/10 text-xs">
+            <span class="font-black text-[#facc15]">★ 4.9</span>
+            <span class="text-slate-300">შეფასებები · 1,394 შეკვეთა</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">პოპულარული თამაშები</h2>
+        <button id="clearFiltersBtn" class="text-xs font-semibold text-purple-300 hover:text-[#facc15] transition">ფილტრის გასუფთავება</button>
+      </div>
+      <div id="popularGamesGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5"></div>
+    </section>
+
+    <section id="catalogSection" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 id="catalogTitle" class="text-xl sm:text-2xl font-black tracking-tight">ყველა Roblox შეთავაზება</h2>
+          <p id="catalogSubtitle" class="text-xs sm:text-sm text-slate-400">პირდაპირი მიწოდება rostuff-ისგან</p>
+        </div>
+        <select id="sortSelect" class="h-10 px-3.5 rounded-xl bg-[#1a1724] border border-white/10 text-sm text-white focus:outline-none focus:border-purple-500">
+          <option value="featured">რჩეული</option>
+          <option value="price-asc">ფასი: დაბლიდან მაღლა</option>
+          <option value="price-desc">ფასი: მაღლიდან დაბლა</option>
+        </select>
+      </div>
+
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-[#121018] mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-black text-white text-sm">rostuff</span>
+        <span>· Roblox Trading Store</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span>არ არის აფილირებული Roblox Corporation-თან.</span>
+        <button id="adminBtn" title="ადმინ პანელი" aria-label="ადმინ პანელი" class="w-7 h-7 rounded-lg bg-white/[0.04] hover:bg-purple-500/20 border border-white/10 text-slate-400 hover:text-purple-200 flex items-center justify-center transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden z-50"></div>
+
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-[#171421] border border-white/15 overflow-hidden shadow-2xl">
+      <div id="modalBanner" class="h-28 p-5 flex items-end justify-between bg-gradient-to-r from-purple-700 to-indigo-800">
+        <span id="modalCatBadge" class="px-2.5 py-1 rounded-lg bg-black/40 text-xs font-bold text-white"></span>
+        <button id="closeProductModal" class="w-8 h-8 rounded-lg bg-black/50 text-white font-bold hover:bg-black/70">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 id="modalTitle" class="text-xl font-black text-white"></h3>
+            <p id="modalDesc" class="text-sm text-slate-300 mt-1"></p>
+          </div>
+          <div id="modalPrice" class="text-xl font-black text-[#facc15] shrink-0"></div>
+        </div>
+        <div class="space-y-2">
+          <label class="block text-xs font-semibold text-slate-300">Roblox Username (@username)</label>
+          <input id="modalUsername" type="text" placeholder="@PlayerName" class="w-full h-10 px-3.5 rounded-xl bg-[#100e17] border border-white/10 text-sm text-white focus:outline-none focus:border-purple-500" />
+        </div>
+        <div class="space-y-2">
+          <label class="block text-xs font-semibold text-slate-300">მიწოდების მეთოდი</label>
+          <select id="modalDelivery" class="w-full h-10 px-3.5 rounded-xl bg-[#100e17] border border-white/10 text-sm text-white focus:outline-none focus:border-purple-500">
+            <option value="Trade">Trade (In-Game)</option>
+            <option value="Gamepass">Gamepass Delivery</option>
+          </select>
+        </div>
+        <button id="modalAddToCartBtn" class="w-full h-11 rounded-xl gold-btn text-sm">კალათაში დამატება</button>
+      </div>
+    </div>
+  </div>
+
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#16141f] border-l border-white/10 z-50 hidden flex-col shadow-2xl">
+    <div class="p-5 border-b border-white/10 flex items-center justify-between">
+      <h3 class="text-lg font-black">შენი კალათა</h3>
+      <button id="closeCartBtn" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 font-bold">✕</button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 border-t border-white/10 space-y-3 bg-[#121019]">
+      <div class="flex items-center justify-between text-sm font-bold">
+        <span class="text-slate-300">ჯამი</span>
+        <span id="cartTotal" class="text-xl font-black text-[#facc15]">0.00 ₾</span>
+      </div>
+      <button id="openCheckoutBtn" class="w-full h-11 rounded-xl gold-btn text-sm">გადახდაზე გადასვლა</button>
+    </div>
+  </aside>
+
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <form id="checkoutForm" class="w-full max-w-md rounded-2xl bg-[#171421] border border-white/15 p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black">შეკვეთის გაფორმება</h3>
+        <button type="button" id="closeCheckoutModal" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 font-bold">✕</button>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[#100e17] border border-white/10 flex items-center justify-between">
+        <span class="text-sm text-slate-300">გადასახდელი თანხა</span>
+        <span id="checkoutTotal" class="text-lg font-black text-[#facc15]">0.00 ₾</span>
+      </div>
+      <div class="space-y-2 text-sm">
+        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-[#100e17] border border-white/10 cursor-pointer">
+          <input type="radio" name="payMethod" value="ბალანსი" checked />
+          <span>rostuff ბალანსი (მყისიერი)</span>
+        </label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-[#100e17] border border-white/10 cursor-pointer">
+          <input type="radio" name="payMethod" value="ბარათი" />
+          <span>ბარათი (Visa / Mastercard)</span>
+        </label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-[#100e17] border border-white/10 cursor-pointer">
+          <input type="radio" name="payMethod" value="Crypto" />
+          <span>Crypto (USDT)</span>
+        </label>
+      </div>
+      <button type="submit" class="w-full h-11 rounded-xl gold-btn text-sm">შეკვეთის დადასტურება</button>
+    </form>
+  </div>
+
+  <!-- Balance / Kisa Deposit & Live Chat Modal -->
+  <div id="depositModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-xl rounded-2xl bg-[#171421] border border-white/15 p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-black">ბალანსის შევსება (Kisa) & ჩატი</h3>
+          <p class="text-xs text-slate-400">მინიმალური ჩარიცხვა: <strong class="text-[#facc15]">2.00 ₾</strong></p>
+        </div>
+        <button type="button" id="closeDepositModal" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 font-bold">✕</button>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-[#100e17] border border-purple-500/30 space-y-2 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-slate-300">Kisa დონაციის ლინკი:</span>
+          <a href="https://www.kisa.ge/donate/Rostuff" target="_blank" rel="noopener" class="text-[#facc15] underline font-bold">https://www.kisa.ge/donate/Rostuff</a>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-slate-300">ჩასაწერი კოდი (Description): <strong id="depositCodeDisplay" class="text-emerald-300 font-mono">RST-000000</strong></span>
+          <button type="button" id="copyCodeBtn" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-white font-bold">კოპირება</button>
+        </div>
+      </div>
+
+      <form id="depositForm" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <input id="depositAmountGel" type="number" step="0.5" min="2" value="2" required placeholder="თანხა (₾)" class="h-10 px-3 rounded-xl bg-[#100e17] border border-white/10 text-sm text-white focus:outline-none focus:border-purple-500" />
+        <input id="depositNote" type="text" placeholder="@Username ან კომენტარი" class="h-10 px-3 rounded-xl bg-[#100e17] border border-white/10 text-sm text-white focus:outline-none focus:border-purple-500" />
+        <button type="submit" class="h-10 rounded-xl gold-btn text-xs">მოთხოვნის გაგზავნა</button>
+      </form>
+
+      <div class="space-y-2">
+        <div class="text-xs font-bold text-slate-300">ჩატი ადმინთან</div>
+        <div id="userChatLog" class="h-40 overflow-y-auto p-3 rounded-xl bg-[#100e17] border border-white/10 space-y-2 text-xs"></div>
+        <div class="flex gap-2">
+          <input id="userChatInput" type="text" placeholder="მიწერე ადმინს..." class="flex-1 h-10 px-3 rounded-xl bg-[#100e17] border border-white/10 text-sm text-white focus:outline-none focus:border-purple-500" />
+          <button type="button" id="userChatSendBtn" class="px-4 h-10 rounded-xl bg-purple-600 hover:bg-purple-500 text-xs font-bold">გაგზავნა</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders History Modal -->
+  <div id="ordersModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-[#171421] border border-white/15 p-6 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black">შეკვეთების ისტორია</h3>
+        <button type="button" id="closeOrdersModal" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 font-bold">✕</button>
+      </div>
+      <div id="ordersList" class="space-y-2.5 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Account (Login / Register) Modal -->
+  <div id="accountModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#171421] border border-white/15 p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="accountModalTitle" class="text-lg font-black">ანგარიში</h3>
+        <button type="button" id="closeAccountModal" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 font-bold">✕</button>
+      </div>
+
+      <div id="accountLoggedInBox" class="hidden space-y-4">
+        <div class="p-4 rounded-xl bg-[#100e17] border border-white/10 space-y-1">
+          <div id="accountNameDisplay" class="text-base font-black text-white"></div>
+          <div id="accountEmailDisplay" class="text-xs text-slate-400"></div>
+          <div id="accountBalanceDisplay" class="text-sm font-extrabold text-emerald-300 pt-1"></div>
+        </div>
+        <button type="button" id="logoutBtn" class="w-full h-10 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-400/30 text-sm font-bold text-red-200">გასვლა</button>
+      </div>
+
+      <div id="accountAuthBox" class="space-y-4">
+        <div class="flex gap-2 border-b border-white/10 pb-3">
+          <button type="button" id="tabLoginBtn" class="flex-1 h-9 rounded-lg bg-purple-600 text-xs font-bold">შესვლა</button>
+          <button type="button" id="tabRegisterBtn" class="flex-1 h-9 rounded-lg bg-white/5 text-xs font-bold">რეგისტრაცია</button>
+        </div>
+
+        <form id="loginForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">იმეილი</label>
+            <input id="loginEmail" type="email" required placeholder="ელ. ფოსტა" class="w-full h-10 px-3.5 rounded-xl bg-[#100e17] border border-white/10 text-sm text-white focus:outline-none focus:border-purple-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">პაროლი</label>
+            <input id="loginPassword" type="password" required placeholder="შეიყვანე პაროლი" class="w-full h-10 px-3.5 rounded-xl bg-[#100e17] border border-white/10 text-sm text-white focus:outline-none focus:border-purple-500" />
+          </div>
+          <button type="submit" class="w-full h-11 rounded-xl gold-btn text-sm">შესვლა</button>
+        </form>
+
+        <form id="registerForm" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">რა გქვია (სახელი)</label>
+            <input id="registerName" type="text" required placeholder="სახელი" class="w-full h-10 px-3.5 rounded-xl bg-[#100e17] border border-white/10 text-sm text-white focus:outline-none focus:border-purple-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">იმეილი</label>
+            <input id="registerEmail" type="email" required placeholder="ელ. ფოსტა" class="w-full h-10 px-3.5 rounded-xl bg-[#100e17] border border-white/10 text-sm text-white focus:outline-none focus:border-purple-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">მოიფიქრე პაროლი</label>
+            <input id="registerPassword" type="password" minlength="4" required placeholder="მინ. 4 სიმბოლო" class="w-full h-10 px-3.5 rounded-xl bg-[#100e17] border border-white/10 text-sm text-white focus:outline-none focus:border-purple-500" />
+          </div>
+          <button type="submit" class="w-full h-11 rounded-xl gold-btn text-sm">ანგარიშის შექმნა</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-2xl bg-[#171421] border border-white/15 p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black">rostuff — ადმინ პანელი</h3>
+        <button type="button" id="closeAdminModal" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 font-bold">✕</button>
+      </div>
+
+      <form id="adminLoginForm" class="space-y-3">
+        <label class="block text-xs font-semibold text-slate-300">შეიყვანე ადმინის პაროლი</label>
+        <div class="flex gap-2">
+          <input id="adminPasswordInput" type="password" required placeholder="პაროლი" class="flex-1 h-10 px-3.5 rounded-xl bg-[#100e17] border border-white/10 text-sm text-white focus:outline-none focus:border-purple-500" />
+          <button type="submit" class="px-5 h-10 rounded-xl gold-btn text-xs">შესვლა</button>
+        </div>
+      </form>
+
+      <div id="adminDashboard" class="hidden space-y-5">
+        <div class="flex gap-2 border-b border-white/10 pb-3">
+          <button type="button" data-tab="deposits" class="admin-tab px-3 py-1.5 rounded-lg bg-purple-600 text-xs font-bold">ბალანსი & ჩატი</button>
+          <button type="button" data-tab="orders" class="admin-tab px-3 py-1.5 rounded-lg bg-white/5 text-xs font-bold">შეკვეთები</button>
+          <button type="button" data-tab="products" class="admin-tab px-3 py-1.5 rounded-lg bg-white/5 text-xs font-bold">პროდუქტები</button>
+        </div>
+
+        <div id="adminDepositsTab" class="space-y-3">
+          <form id="adminGiveBalanceForm" class="p-3.5 rounded-xl bg-[#100e17] border border-purple-500/25 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <select id="adminBalanceUserSelect" class="h-10 px-3 rounded-xl bg-[#171421] border border-white/10 text-white focus:outline-none focus:border-purple-500">
+              <option value="">აირჩიე მომხმარებელი</option>
+            </select>
+            <input id="adminBalanceAmount" type="number" step="0.5" min="0.5" required placeholder="თანხა (₾)" class="h-10 px-3 rounded-xl bg-[#171421] border border-white/10 text-white focus:outline-none focus:border-purple-500" />
+            <button type="submit" class="h-10 rounded-xl gold-btn font-bold">თანხის მიცემა</button>
+          </form>
+          <div id="adminDepositsList" class="space-y-2 text-xs"></div>
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-slate-300">პასუხი მომხმარებელს</div>
+            <div id="adminChatLog" class="h-36 overflow-y-auto p-3 rounded-xl bg-[#100e17] border border-white/10 space-y-2 text-xs"></div>
+            <div class="flex gap-2">
+              <input id="adminChatInput" type="text" placeholder="უპასუხე ჩატში..." class="flex-1 h-10 px-3 rounded-xl bg-[#100e17] border border-white/10 text-sm text-white focus:outline-none focus:border-purple-500" />
+              <button type="button" id="adminChatSendBtn" class="px-4 h-10 rounded-xl gold-btn text-xs">გაგზავნა</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="adminOrdersTab" class="hidden space-y-2.5 text-xs max-h-80 overflow-y-auto">
+          <div id="adminOrdersList" class="space-y-2"></div>
+        </div>
+
+        <div id="adminProductsTab" class="hidden space-y-4">
+          <form id="addProductForm" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <input id="newProdTitle" type="text" required placeholder="სათაური" class="h-10 px-3 rounded-xl bg-[#100e17] border border-white/10 text-white" />
+            <select id="newProdCat" class="h-10 px-3 rounded-xl bg-[#100e17] border border-white/10 text-white">
+              <option>MM2</option><option>Jailbreak</option><option>Adopt Me!</option><option>Pet Simulator 99</option><option>Blox Fruits</option><option>Blade Ball</option><option>Da Hood / RH</option><option>Robux</option>
+            </select>
+            <input id="newProdPrice" type="number" step="0.5" min="0.5" required placeholder="ფასი (₾)" class="h-10 px-3 rounded-xl bg-[#100e17] border border-white/10 text-white" />
+            <button type="submit" class="h-10 rounded-xl gold-btn font-bold">+ პროდუქტის დამატება</button>
+          </form>
+          <div id="adminProductsList" class="space-y-2 text-xs max-h-56 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-xl bg-[#1e1a2d] border border-[#facc15]/50 text-sm font-semibold text-white shadow-xl opacity-0 pointer-events-none transition-all duration-200 z-[70]"></div>
+
+  <script>
+    const USD_TO_GEL = 2.75;
+    const ADMIN_PASS = "199977777";
+    const ADMIN_EMAIL = "sandriko567@gmail.com";
+    const STORAGE_KEY = "rostuff_store_v1";
+    const CATEGORIES = ["ყველა", "MM2", "Jailbreak", "Adopt Me!", "Pet Simulator 99", "Blox Fruits", "Blade Ball", "Da Hood / RH", "Robux"];
+
+    const GAME_ICONS = {
+      "MM2": `<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 3.5 20.5 9.5 9 21H3v-6L14.5 3.5Z"/><path d="m12 6 6 6"/></svg>`,
+      "Jailbreak": `<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17h18l-2-5H5l-2 5Z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>`,
+      "Adopt Me!": `<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.35-9.33-8.28A5.5 5.5 0 0 1 12 6.3a5.5 5.5 0 0 1 9.33 6.42C19 16.65 12 21 12 21Z"/></svg>`,
+      "Pet Simulator 99": `<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="6"/><path d="M6 7l2 3M18 7l-2 3"/></svg>`,
+      "Blox Fruits": `<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c4.5 0 8 3.6 8 8.5S16.5 21 12 21s-8-4.6-8-9.5S7.5 3 12 3Z"/><path d="M12 3c0-1.5 1-2.5 2.5-2.5"/></svg>`,
+      "Blade Ball": `<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="m4.9 4.9 14.2 14.2"/></svg>`,
+      "Da Hood / RH": `<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8Z"/></svg>`,
+      "Robux": `<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9.5" y="9.5" width="5" height="5"/></svg>`
+    };
+
+    const PRODUCTS = [
+      { id: 1, title: "Chroma Luger + Godly Set", cat: "MM2", banner: "from-rose-600 via-purple-700 to-[#16141d]", perk: "Trade · Instant", stock: "მარაგშია", desc: "Murder Mystery 2-ის პოპულარული Godly ნაკრები სწრაფი Trade-ით.", priceUsd: 18.00 },
+      { id: 2, title: "Harvester Ancient Knife", cat: "MM2", banner: "from-amber-600 via-orange-700 to-[#16141d]", perk: "Trade · Clean", stock: "3 ცალი დარჩა", desc: "იშვიათი Harvester დანა MM2-ში.", priceUsd: 29.50 },
+      { id: 3, title: "HyperChrome Level 5 + Torpedo", cat: "Jailbreak", banner: "from-cyan-600 via-blue-700 to-[#16141d]", perk: "Trade · Safe", stock: "მარაგშია", desc: "Jailbreak-ის ლიმიტირებული მანქანა და HyperChrome ტრეიდით.", priceUsd: 22.00 },
+      { id: 4, title: "Concept + 2M Cash Bundle", cat: "Jailbreak", banner: "from-indigo-600 via-slate-700 to-[#16141d]", perk: "Trade · Fast", stock: "მარაგშია", desc: "Concept ავტომობილი და დამატებითი ბონუს პაკეტი.", priceUsd: 14.50 },
+      { id: 5, title: "Neon Frost Dragon (FR)", cat: "Adopt Me!", banner: "from-sky-500 via-indigo-600 to-purple-900", perk: "Trade · Verified", stock: "1 ცალი დარჩა", desc: "Fly Ride Neon Frost Dragon Adopt Me!-ში პირდაპირი ტრეიდით.", priceUsd: 68.00 },
+      { id: 6, title: "Shadow Dragon (FR)", cat: "Adopt Me!", banner: "from-purple-700 via-fuchsia-800 to-[#16141d]", perk: "Trade · Rare", stock: "მარაგშია", desc: "საკულტო Shadow Dragon Adopt Me!-ის მოთამაშეებისთვის.", priceUsd: 79.00 },
+      { id: 7, title: "Huge Happy Rock + 50M Gems", cat: "Pet Simulator 99", banner: "from-emerald-600 via-teal-700 to-[#16141d]", perk: "Trade · Instant", stock: "მარაგშია", desc: "Huge პეტი და Gems პაკეტი Pet Simulator 99-ში.", priceUsd: 19.00 },
+      { id: 8, title: "Titanic Balloon Cat", cat: "Pet Simulator 99", banner: "from-violet-600 via-purple-700 to-[#16141d]", perk: "Trade · Limited", stock: "1 ცალი დარჩა", desc: "იშვიათი Titanic პეტი სწრაფი მიწოდებით.", priceUsd: 95.00 },
+      { id: 9, title: "Permanent Kitsune Fruit", cat: "Blox Fruits", banner: "from-blue-600 via-[#4f46e5] to-purple-900", perk: "Gamepass / Trade", stock: "მყისიერი", desc: "Permanent Kitsune Fruit Blox Fruits-ისთვის.", priceUsd: 34.00 },
+      { id: 10, title: "2x Mastery + 2x Money Gamepass", cat: "Blox Fruits", banner: "from-indigo-600 via-blue-700 to-cyan-900", perk: "Gamepass · Instant", stock: "მარაგშია", desc: "Blox Fruits-ის ყველაზე პოპულარული Gamepass-ების პაკეტი.", priceUsd: 16.50 },
+      { id: 11, title: "Dual Katana (Limited Sword)", cat: "Blade Ball", banner: "from-fuchsia-600 via-purple-700 to-[#16141d]", perk: "Trade · Clean", stock: "2 ცალი დარჩა", desc: "იშვიათი Dual Katana Blade Ball-ში სწრაფი Trade-ით.", priceUsd: 24.00 },
+      { id: 12, title: "1M Da Hood Cash + RH Halo Bundle", cat: "Da Hood / RH", banner: "from-indigo-600 via-purple-700 to-pink-800", perk: "Trade · Safe", stock: "მარაგშია", desc: "Da Hood Cash და Royale High-ის ბონუს აიტემი.", priceUsd: 15.00 },
+      { id: 13, title: "800 Robux (Gamepass Delivery)", cat: "Robux", banner: "from-[#6d28d9] via-[#4f46e5] to-indigo-900", perk: "Gamepass · 100% Safe", stock: "მყისიერი", desc: "800 Robux Gamepass-ის მეთოდით.", priceUsd: 8.50 },
+      { id: 14, title: "2,200 Robux (Gamepass Delivery)", cat: "Robux", banner: "from-[#6d28d9] via-purple-800 to-[#16141d]", perk: "Gamepass · Best Value", stock: "მარაგშია", desc: "2,200 Robux Gamepass-ის მეთოდით სწრაფი დადასტურებით.", priceUsd: 21.50 }
+    ];
+
+    const state = {
+      currency: "GEL",
+      category: "ყველა",
+      search: "",
+      sort: "featured",
+      cart: [],
+      selectedProductId: null
+    };
+
+    const backdrop = document.getElementById("backdrop");
+    const productModal = document.getElementById("productModal");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const checkoutModal = document.getElementById("checkoutModal");
+    const depositModal = document.getElementById("depositModal");
+    const ordersModal = document.getElementById("ordersModal");
+    const accountModal = document.getElementById("accountModal");
+    const adminModal = document.getElementById("adminModal");
+    const toast = document.getElementById("toast");
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.cart)) state.cart = parsed.cart;
+        if (typeof parsed.balanceGel === "number") state.balanceGel = parsed.balanceGel;
+        if (Array.isArray(parsed.products) && parsed.products.length) {
+          PRODUCTS.splice(0, PRODUCTS.length, ...parsed.products);
+        }
+        if (Array.isArray(parsed.deposits)) state.deposits = parsed.deposits;
+        if (Array.isArray(parsed.chat)) state.chat = parsed.chat;
+        if (Array.isArray(parsed.orders)) state.orders = parsed.orders;
+        if (Array.isArray(parsed.users)) state.users = parsed.users;
+        if (Array.isArray(parsed.seenUsers)) state.seenUsers = parsed.seenUsers;
+        if (typeof parsed.currentUserEmail === "string") state.currentUserEmail = parsed.currentUserEmail;
+      } catch (_) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          cart: state.cart,
+          balanceGel: state.balanceGel,
+          products: PRODUCTS,
+          deposits: state.deposits,
+          chat: state.chat,
+          orders: state.orders,
+          users: state.users,
+          seenUsers: state.seenUsers,
+          currentUserEmail: state.currentUserEmail
+        }));
+      } catch (_) {}
+    }
+
+    function recordSeenUser(user) {
+      if (!user || !user.email) return;
+      const email = user.email.toLowerCase();
+      const existing = state.seenUsers.find(u => u.email.toLowerCase() === email);
+      if (existing) {
+        existing.name = user.name || existing.name;
+        existing.balanceGel = typeof user.balanceGel === "number" ? user.balanceGel : existing.balanceGel;
+        existing.lastSeenAt = new Date().toLocaleString("ka-GE");
+      } else {
+        state.seenUsers.push({
+          name: user.name || email,
+          email,
+          balanceGel: typeof user.balanceGel === "number" ? user.balanceGel : 0,
+          lastSeenAt: new Date().toLocaleString("ka-GE")
+        });
+      }
+    }
+
+    function getAdminUsersList() {
+      const map = new Map();
+      (state.seenUsers || []).forEach(u => {
+        if (u && u.email) {
+          map.set(u.email.toLowerCase(), {
+            name: u.name || u.email,
+            email: u.email.toLowerCase(),
+            balanceGel: typeof u.balanceGel === "number" ? u.balanceGel : 0
+          });
+        }
+      });
+      (state.users || []).forEach(u => {
+        if (u && u.email) {
+          const email = u.email.toLowerCase();
+          const prev = map.get(email);
+          map.set(email, {
+            name: u.name || prev?.name || email,
+            email,
+            balanceGel: typeof u.balanceGel === "number" ? u.balanceGel : (prev?.balanceGel || 0)
+          });
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    function getCurrentUser() {
+      if (!state.currentUserEmail) return null;
+      return state.users.find(u => u.email === state.currentUserEmail) || null;
+    }
+
+    function canViewOrders() {
+      const user = getCurrentUser();
+      return Boolean(state.adminAuthed && user && user.email.toLowerCase() === ADMIN_EMAIL);
+    }
+
+    function renderOrdersVisibility() {
+      const btn = document.getElementById("ordersBtn");
+      if (!btn) return;
+      if (canViewOrders()) {
+        btn.classList.remove("hidden");
+        btn.classList.add("sm:inline-flex");
+      } else {
+        btn.classList.add("hidden");
+        btn.classList.remove("sm:inline-flex");
+      }
+    }
+
+    function syncUserFromState() {
+      const user = getCurrentUser();
+      if (!user) return;
+      user.balanceGel = state.balanceGel;
+      user.orders = state.orders.slice();
+      recordSeenUser(user);
+    }
+
+    function renderAccountButton() {
+      const btn = document.getElementById("accountBtn");
+      const user = getCurrentUser();
+      btn.textContent = user ? user.name : "შესვლა";
+      renderOrdersVisibility();
+    }
+
+    function renderAccountModal() {
+      const user = getCurrentUser();
+      const loggedInBox = document.getElementById("accountLoggedInBox");
+      const authBox = document.getElementById("accountAuthBox");
+      const title = document.getElementById("accountModalTitle");
+
+      if (user) {
+        title.textContent = "ჩემი ანგარიში";
+        loggedInBox.classList.remove("hidden");
+        authBox.classList.add("hidden");
+        document.getElementById("accountNameDisplay").textContent = user.name;
+        document.getElementById("accountEmailDisplay").textContent = user.email;
+        document.getElementById("accountBalanceDisplay").textContent = `ბალანსი: ${state.balanceGel.toFixed(2)} ₾`;
+      } else {
+        title.textContent = "შესვლა / რეგისტრაცია";
+        loggedInBox.classList.add("hidden");
+        authBox.classList.remove("hidden");
+      }
+    }
+
+    function generateDepositCode() {
+      const code = "RST-" + Math.floor(100000 + Math.random() * 900000);
+      state.pendingDepositCode = code;
+      document.getElementById("depositCodeDisplay").textContent = code;
+    }
+
+    function renderBalance() {
+      const btn = document.getElementById("balanceBtn");
+      btn.textContent = `+ ${state.balanceGel.toFixed(2)} ₾`;
+    }
+
+    function formatPrice(usd) {
+      return `${(usd * USD_TO_GEL).toFixed(2)} ₾`;
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2400);
+    }
+
+    function closeOverlays() {
+      backdrop.classList.add("hidden");
+      [productModal, cartDrawer, checkoutModal, depositModal, ordersModal, accountModal, adminModal].forEach(el => {
+        el.classList.add("hidden");
+        el.classList.remove("flex");
+      });
+    }
+
+    function openModal(el) {
+      closeOverlays();
+      backdrop.classList.remove("hidden");
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    function renderCategories() {
+      const nav = document.getElementById("categoryNav");
+      nav.innerHTML = CATEGORIES.map(cat => {
+        const active = state.category === cat;
+        return `<button data-cat="${cat}" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${active ? "bg-[#facc15] text-[#141106]" : "bg-[#1b1826] text-slate-300 hover:bg-[#262236]"}">${cat}</button>`;
+      }).join("");
+
+      nav.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.onclick = () => {
+          state.category = btn.dataset.cat;
+          renderCategories();
+          renderPopularGames();
+          renderProducts();
+        };
+      });
+    }
+
+    function renderPopularGames() {
+      const games = CATEGORIES.filter(c => c !== "ყველა");
+      const grid = document.getElementById("popularGamesGrid");
+      grid.innerHTML = games.map(game => {
+        const active = state.category === game;
+        return `
+          <button data-game="${game}" class="game-tile p-3 rounded-2xl border text-left transition flex flex-col gap-2 ${active ? "bg-purple-600/25 border-[#facc15]" : "bg-[#16141d] border-white/10 hover:border-purple-400/50"}">
+            <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-[#facc15]">${GAME_ICONS[game] || ""}</div>
+            <span class="text-xs font-bold text-white leading-tight">${game}</span>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".game-tile").forEach(btn => {
+        btn.onclick = () => {
+          state.category = btn.dataset.game;
+          renderCategories();
+          renderPopularGames();
+          renderProducts();
+          document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+        };
+      });
+    }
+
+    function renderProducts() {
+      let list = PRODUCTS.filter(p => {
+        const matchCat = state.category === "ყველა" || p.cat === state.category;
+        const q = state.search.trim().toLowerCase();
+        const matchQ = !q || p.title.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (state.sort === "price-asc") list.sort((a, b) => a.priceUsd - b.priceUsd);
+      if (state.sort === "price-desc") list.sort((a, b) => b.priceUsd - a.priceUsd);
+
+      document.getElementById("catalogTitle").textContent = state.category === "ყველა"
+        ? "ყველა Roblox შეთავაზება"
+        : `${state.category} — შეთავაზებები`;
+
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = list.map(p => `
+        <article class="card-surface rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-24 bg-gradient-to-r ${p.banner} p-4 flex items-start justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-black/45 text-[11px] font-bold text-white">${p.cat}</span>
+            <span class="px-2 py-0.5 rounded-md bg-black/45 text-[10px] font-semibold text-[#facc15]">${p.perk}</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-3">
+            <div>
+              <h3 class="font-extrabold text-sm text-white leading-snug">${p.title}</h3>
+              <p class="text-xs text-slate-400 mt-1 line-clamp-2">${p.desc}</p>
+            </div>
+            <div class="mt-auto pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] text-slate-400">${p.stock}</div>
+                <div class="text-base font-black text-[#facc15]">${formatPrice(p.priceUsd)}</div>
+              </div>
+              <button data-id="${p.id}" class="open-product-btn px-3.5 py-2 rounded-xl gold-btn text-xs">ყიდვა</button>
+            </div>
+          </div>
+        </article>
+      `).join("") || `<p class="text-slate-400 text-sm col-span-full">შეთავაზება ვერ მოიძებნა.</p>`;
+
+      grid.querySelectorAll(".open-product-btn").forEach(btn => {
+        btn.onclick = () => openProductModal(Number(btn.dataset.id));
+      });
+    }
+
+    function openProductModal(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      state.selectedProductId = id;
+
+      document.getElementById("modalBanner").className = `h-28 p-5 flex items-end justify-between bg-gradient-to-r ${p.banner}`;
+      document.getElementById("modalCatBadge").textContent = p.cat;
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalDesc").textContent = p.desc;
+      document.getElementById("modalPrice").textContent = formatPrice(p.priceUsd);
+      document.getElementById("modalDelivery").value = p.cat === "Robux" ? "Gamepass" : "Trade";
+
+      closeOverlays();
+      backdrop.classList.remove("hidden");
+      productModal.classList.remove("hidden");
+      productModal.classList.add("flex");
+    }
+
+    function renderCart() {
+      const count = state.cart.reduce((s, c) => s + c.qty, 0);
+      const totalUsd = state.cart.reduce((s, c) => s + c.qty * c.priceUsd, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = formatPrice(totalUsd);
+
+      const container = document.getElementById("cartItems");
+      if (!state.cart.length) {
+        container.innerHTML = `<p class="text-sm text-slate-400">კალათა ცარიელია.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.cart.map((c, idx) => `
+        <div class="p-3.5 rounded-xl bg-[#100e17] border border-white/10 flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-sm font-bold text-white">${c.title}</div>
+            <div class="text-xs text-slate-400">${c.delivery} · ${c.username || "@Player"}</div>
+            <div class="flex items-center gap-2 pt-1">
+              <button data-idx="${idx}" data-delta="-1" class="qty-btn w-6 h-6 rounded bg-white/10 hover:bg-white/20 text-xs font-bold">−</button>
+              <span class="text-xs font-bold">${c.qty}</span>
+              <button data-idx="${idx}" data-delta="1" class="qty-btn w-6 h-6 rounded bg-white/10 hover:bg-white/20 text-xs font-bold">+</button>
+              <span class="text-xs font-extrabold text-[#facc15] ml-1">${formatPrice(c.priceUsd * c.qty)}</span>
+            </div>
+          </div>
+          <button data-idx="${idx}" class="remove-cart-btn px-2 py-1 rounded-lg bg-white/5 hover:bg-red-500/20 text-xs text-slate-300">✕</button>
+        </div>
+      `).join("");
+
+      container.querySelectorAll(".qty-btn").forEach(btn => {
+        btn.onclick = () => {
+          const idx = Number(btn.dataset.idx);
+          const delta = Number(btn.dataset.delta);
+          const nextQty = (state.cart[idx]?.qty || 1) + delta;
+          if (nextQty <= 0) state.cart.splice(idx, 1);
+          else state.cart[idx].qty = nextQty;
+          saveState();
+          renderCart();
+        };
+      });
+
+      container.querySelectorAll(".remove-cart-btn").forEach(btn => {
+        btn.onclick = () => {
+          state.cart.splice(Number(btn.dataset.idx), 1);
+          saveState();
+          renderCart();
+        };
+      });
+    }
+
+    function renderChat() {
+      const html = state.chat.length
+        ? state.chat.map(m => `<div><strong class="${m.sender === "admin" ? "text-[#facc15]" : "text-emerald-300"}">${m.sender === "admin" ? "ადმინი" : "შენ"}:</strong> <span class="text-slate-200">${m.text}</span></div>`).join("")
+        : `<p class="text-slate-500">ჩატი ცარიელია.</p>`;
+      document.getElementById("userChatLog").innerHTML = html;
+      document.getElementById("adminChatLog").innerHTML = html;
+    }
+
+    function renderOrders() {
+      const el = document.getElementById("ordersList");
+      if (!canViewOrders()) {
+        el.innerHTML = `<p class="text-slate-400">შეკვეთების ნახვა მხოლოდ ადმინის ანგარიშით (${ADMIN_EMAIL}) არის შესაძლებელი.</p>`;
+        return;
+      }
+      el.innerHTML = state.orders.length
+        ? state.orders.map(o => `
+          <div class="p-3 rounded-xl bg-[#100e17] border border-white/10 space-y-1">
+            <div class="flex justify-between font-bold text-white"><span>#${o.id}</span><span class="text-emerald-400">${o.status}</span></div>
+            <div class="text-slate-400">${o.method} · ${o.itemsCount} ნივთი · <span class="text-[#facc15]">${o.totalGel.toFixed(2)} ₾</span></div>
+          </div>
+        `).join("")
+        : `<p class="text-slate-400">შეკვეთები ჯერ არ გაქვს.</p>`;
+    }
+
+    function renderAdminPanel() {
+      const userSelect = document.getElementById("adminBalanceUserSelect");
+      const allUsers = getAdminUsersList();
+      if (userSelect) {
+        const prevVal = userSelect.value;
+        userSelect.innerHTML = allUsers.length
+          ? allUsers.map(u => `<option value="${u.email}">${u.name} (${u.email}) — ${(u.balanceGel || 0).toFixed(2)} ₾</option>`).join("")
+          : `<option value="">მომხმარებლები არ არიან</option>`;
+        if (prevVal && allUsers.some(u => u.email === prevVal)) {
+          userSelect.value = prevVal;
+        } else if (state.currentUserEmail) {
+          userSelect.value = state.currentUserEmail;
+        }
+      }
+
+      const depEl = document.getElementById("adminDepositsList");
+      depEl.innerHTML = state.deposits.length
+        ? state.deposits.map(d => `
+          <div class="p-3 rounded-xl bg-[#100e17] border border-white/10 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-white">${d.code} · ${d.amountGel.toFixed(2)} ₾</div>
+              <div class="text-slate-400">${d.note || "კომენტარის გარეშე"} · <span class="${d.status === "approved" ? "text-emerald-400" : "text-amber-300"}">${d.status === "approved" ? "ჩარიცხულია" : "მოლოდინში"}</span></div>
+            </div>
+            ${d.status === "pending" ? `<button data-dep="${d.id}" class="approve-dep-btn px-3 py-1.5 rounded-lg bg-emerald-500 text-black font-bold">ბალანსის ჩარიცხვა</button>` : ""}
+          </div>
+        `).join("")
+        : `<p class="text-slate-400">ჩარიცხვის მოთხოვნები არ არის.</p>`;
+
+      depEl.querySelectorAll(".approve-dep-btn").forEach(btn => {
+        btn.onclick = () => {
+          const dep = state.deposits.find(x => x.id === btn.dataset.dep);
+          if (!dep || dep.status === "approved") return;
+          dep.status = "approved";
+          state.balanceGel += dep.amountGel;
+          syncUserFromState();
+          state.chat.push({ sender: "admin", text: `დადასტურდა ${dep.code} (+${dep.amountGel.toFixed(2)} ₾ ჩაირიცხა ბალანსზე).` });
+          saveState();
+          renderBalance();
+          renderAdminPanel();
+          renderChat();
+          showToast(`+${dep.amountGel.toFixed(2)} ₾ ჩაირიცხა`);
+        };
+      });
+
+      const prodEl = document.getElementById("adminProductsList");
+      prodEl.innerHTML = PRODUCTS.map(p => `
+        <div class="p-2.5 rounded-xl bg-[#100e17] border border-white/10 flex items-center justify-between gap-2">
+          <div><span class="font-bold text-white">${p.title}</span> <span class="text-slate-400">(${p.cat} · ${formatPrice(p.priceUsd)})</span></div>
+          <button data-pid="${p.id}" class="del-prod-btn px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 font-bold">წაშლა</button>
+        </div>
+      `).join("");
+
+      prodEl.querySelectorAll(".del-prod-btn").forEach(btn => {
+        btn.onclick = () => {
+          const pid = Number(btn.dataset.pid);
+          const idx = PRODUCTS.findIndex(x => x.id === pid);
+          if (idx >= 0) PRODUCTS.splice(idx, 1);
+          saveState();
+          renderProducts();
+          renderAdminPanel();
+        };
+      });
+
+      const ordEl = document.getElementById("adminOrdersList");
+      if (!canViewOrders()) {
+        ordEl.innerHTML = `<p class="text-amber-300">შეკვეთები ხილულია მხოლოდ ${ADMIN_EMAIL} ანგარიშით შესვლისას.</p>`;
+      } else {
+        ordEl.innerHTML = state.orders.length
+          ? state.orders.map(o => `
+            <div class="p-3 rounded-xl bg-[#100e17] border border-white/10 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-white">
+                <span>#${o.id} · ${o.method}</span>
+                <span class="text-[#facc15]">${o.totalGel.toFixed(2)} ₾ · ${o.status}</span>
+              </div>
+              <div class="text-slate-400 text-[11px]">${o.createdAt || ""}</div>
+              <div class="space-y-1 pt-1 border-t border-white/5">
+                ${(o.items || []).map(it => `
+                  <div class="flex items-center justify-between text-slate-200">
+                    <span>${it.title} <span class="text-slate-400">(${it.cat} · ${it.delivery} · x${it.qty})</span></span>
+                    <span class="text-emerald-300 font-semibold">${it.username}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `).join("")
+          : `<p class="text-slate-400">შეკვეთები ჯერ არ არის.</p>`;
+      }
+
+      renderChat();
+    }
+
+    document.getElementById("adminGiveBalanceForm").onsubmit = (e) => {
+      e.preventDefault();
+      const email = document.getElementById("adminBalanceUserSelect").value;
+      const amountGel = Number(document.getElementById("adminBalanceAmount").value);
+      if (!email) {
+        showToast("აირჩიე მომხმარებელი!");
+        return;
+      }
+      if (Number.isNaN(amountGel) || amountGel === 0) {
+        showToast("შეიყვანე სწორი თანხა (მაგ: 10 ან -5)!");
+        return;
+      }
+
+      let user = state.users.find(u => u.email.toLowerCase() === email.toLowerCase());
+      let seen = state.seenUsers.find(u => u.email.toLowerCase() === email.toLowerCase());
+      if (!user && !seen) {
+        showToast("მომხმარებელი ვერ მოიძებნა!");
+        return;
+      }
+
+      const currentBal = user
+        ? (typeof user.balanceGel === "number" ? user.balanceGel : 0)
+        : (typeof seen.balanceGel === "number" ? seen.balanceGel : 0);
+      const nextBal = Math.max(0, currentBal + amountGel);
+      const appliedDelta = nextBal - currentBal;
+
+      if (user) user.balanceGel = nextBal;
+      if (seen) {
+        seen.balanceGel = nextBal;
+        seen.lastSeenAt = new Date().toLocaleString("ka-GE");
+      } else if (user) {
+        recordSeenUser(user);
+      }
+
+      if (state.currentUserEmail && state.currentUserEmail.toLowerCase() === email.toLowerCase()) {
+        state.balanceGel = nextBal;
+        renderBalance();
+        renderAccountModal();
+      }
+
+      const label = user ? user.name : seen.name;
+      const sign = appliedDelta >= 0 ? "+" : "";
+      state.chat.push({
+        sender: "admin",
+        text: `ადმინმა ${label}-ს (${email}) ბალანსი შეუცვალა: ${sign}${appliedDelta.toFixed(2)} ₾ (ახლა: ${nextBal.toFixed(2)} ₾).`
+      });
+
+      document.getElementById("adminBalanceAmount").value = "";
+      saveState();
+      renderAdminPanel();
+      renderChat();
+      showToast(`${sign}${appliedDelta.toFixed(2)} ₾ (${label})`);
+    };
+
+    document.getElementById("modalAddToCartBtn").onclick = () => {
+      const p = PRODUCTS.find(item => item.id === state.selectedProductId);
+      if (!p) return;
+      let username = document.getElementById("modalUsername").value.trim() || "@RobloxUser";
+      if (!username.startsWith("@")) username = "@" + username;
+      const delivery = document.getElementById("modalDelivery").value;
+
+      state.cart.push({ ...p, qty: 1, username, delivery });
+      saveState();
+      renderCart();
+      closeOverlays();
+      showToast(`დაემატა კალათაში: ${p.title}`);
+    };
+
+    document.getElementById("openCartBtn").onclick = () => {
+      renderCart();
+      openModal(cartDrawer);
+    };
+
+    document.getElementById("openCheckoutBtn").onclick = () => {
+      if (!state.cart.length) {
+        showToast("კალათა ცარიელია!");
+        return;
+      }
+      const totalUsd = state.cart.reduce((s, c) => s + c.qty * c.priceUsd, 0);
+      document.getElementById("checkoutTotal").textContent = formatPrice(totalUsd);
+      openModal(checkoutModal);
+    };
+
+    document.getElementById("checkoutForm").onsubmit = (e) => {
+      e.preventDefault();
+      const totalUsd = state.cart.reduce((s, c) => s + c.qty * c.priceUsd, 0);
+      const totalGel = totalUsd * USD_TO_GEL;
+      const method = document.querySelector('input[name="payMethod"]:checked')?.value || "ბალანსი";
+
+      if (method === "ბალანსი") {
+        if (state.balanceGel < totalGel) {
+          showToast("ბალანსზე საკმარისი თანხა არ არის!");
+          return;
+        }
+        state.balanceGel -= totalGel;
+      }
+
+      const itemsCount = state.cart.reduce((s, c) => s + c.qty, 0);
+      const user = getCurrentUser();
+      state.orders.unshift({
+        id: "ORD-" + Math.floor(10000 + Math.random() * 90000),
+        method,
+        itemsCount,
+        totalGel,
+        status: "დადასტურებული",
+        customerName: user ? user.name : "სტუმარი",
+        customerEmail: user ? user.email : "",
+        createdAt: new Date().toLocaleString("ka-GE"),
+        items: state.cart.map(c => ({
+          title: c.title,
+          cat: c.cat,
+          delivery: c.delivery,
+          qty: c.qty,
+          username: c.username
+        }))
+      });
+      state.cart = [];
+      syncUserFromState();
+      saveState();
+      renderBalance();
+      renderCart();
+      closeOverlays();
+      showToast(`✓ შეკვეთა გაფორმდა (${method})`);
+    };
+
+    document.getElementById("balanceBtn").onclick = () => {
+      if (!state.pendingDepositCode) generateDepositCode();
+      renderChat();
+      openModal(depositModal);
+    };
+
+    document.getElementById("copyCodeBtn").onclick = () => {
+      const code = state.pendingDepositCode || document.getElementById("depositCodeDisplay").textContent;
+      const ta = document.createElement("textarea");
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(`კოდი დაკოპირდა: ${code}`);
+    };
+
+    document.getElementById("depositForm").onsubmit = (e) => {
+      e.preventDefault();
+      const amountGel = Number(document.getElementById("depositAmountGel").value);
+      if (Number.isNaN(amountGel) || amountGel < 2) {
+        showToast("მინიმალური ჩარიცხვა 2.00 ₾-ია");
+        return;
+      }
+      const note = document.getElementById("depositNote").value.trim();
+      const code = state.pendingDepositCode || "RST-" + Math.floor(100000 + Math.random() * 900000);
+
+      state.deposits.unshift({
+        id: String(Date.now()),
+        code,
+        amountGel,
+        note,
+        status: "pending"
+      });
+      state.chat.push({
+        sender: "user",
+        text: `გადავრიცხე ${amountGel.toFixed(2)} ₾ Kisa-ზე (კოდი: ${code}${note ? `, ${note}` : ""}).`
+      });
+      saveState();
+      generateDepositCode();
+      document.getElementById("depositNote").value = "";
+      renderChat();
+      showToast("მოთხოვნა გაიგზავნა ადმინთან");
+    };
+
+    document.getElementById("userChatSendBtn").onclick = () => {
+      const input = document.getElementById("userChatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      state.chat.push({ sender: "user", text });
+      input.value = "";
+      saveState();
+      renderChat();
+    };
+
+    document.getElementById("adminChatSendBtn").onclick = () => {
+      const input = document.getElementById("adminChatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      state.chat.push({ sender: "admin", text });
+      input.value = "";
+      saveState();
+      renderChat();
+    };
+
+    document.getElementById("ordersBtn").onclick = () => {
+      if (!canViewOrders()) {
+        showToast(`შეკვეთები მხოლოდ ${ADMIN_EMAIL}-ს უჩანს!`);
+        return;
+      }
+      renderOrders();
+      openModal(ordersModal);
+    };
+
+    document.getElementById("accountBtn").onclick = () => {
+      renderAccountModal();
+      openModal(accountModal);
+    };
+
+    document.getElementById("tabLoginBtn").onclick = () => {
+      document.getElementById("tabLoginBtn").className = "flex-1 h-9 rounded-lg bg-purple-600 text-xs font-bold";
+      document.getElementById("tabRegisterBtn").className = "flex-1 h-9 rounded-lg bg-white/5 text-xs font-bold";
+      document.getElementById("loginForm").classList.remove("hidden");
+      document.getElementById("registerForm").classList.add("hidden");
+    };
+
+    document.getElementById("tabRegisterBtn").onclick = () => {
+      document.getElementById("tabRegisterBtn").className = "flex-1 h-9 rounded-lg bg-purple-600 text-xs font-bold";
+      document.getElementById("tabLoginBtn").className = "flex-1 h-9 rounded-lg bg-white/5 text-xs font-bold";
+      document.getElementById("registerForm").classList.remove("hidden");
+      document.getElementById("loginForm").classList.add("hidden");
+    };
+
+    document.getElementById("registerForm").onsubmit = (e) => {
+      e.preventDefault();
+      const name = document.getElementById("registerName").value.trim();
+      const email = document.getElementById("registerEmail").value.trim().toLowerCase();
+      const password = document.getElementById("registerPassword").value;
+
+      if (state.users.some(u => u.email === email)) {
+        showToast("ეს იმეილი უკვე რეგისტრირებულია!");
+        return;
+      }
+
+      const newUser = {
+        name,
+        email,
+        password,
+        balanceGel: state.balanceGel,
+        orders: state.orders.slice()
+      };
+      state.users.push(newUser);
+      state.currentUserEmail = email;
+      recordSeenUser(newUser);
+      saveState();
+      renderAccountButton();
+      renderAccountModal();
+      showToast(`მოგესალმებით, ${name}!`);
+    };
+
+    document.getElementById("loginForm").onsubmit = (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      const user = state.users.find(u => u.email === email);
+      if (!user) {
+        showToast("ამ იმეილით ანგარიში ვერ მოიძებნა!");
+        return;
+      }
+      if (user.password !== password) {
+        showToast("არასწორი პაროლი!");
+        return;
+      }
+
+      state.currentUserEmail = user.email;
+      state.balanceGel = typeof user.balanceGel === "number" ? user.balanceGel : 0;
+      state.orders = Array.isArray(user.orders) ? user.orders.slice() : [];
+      recordSeenUser(user);
+      saveState();
+      renderBalance();
+      renderOrders();
+      renderAccountButton();
+      renderAccountModal();
+      showToast(`შეხვედით როგორც ${user.name}`);
+    };
+
+    document.getElementById("logoutBtn").onclick = () => {
+      syncUserFromState();
+      state.currentUserEmail = "";
+      saveState();
+      renderAccountButton();
+      renderAccountModal();
+      renderOrdersVisibility();
+      showToast("გამოხვედით ანგარიშიდან");
+    };
+
+    document.getElementById("adminBtn").onclick = () => {
+      document.getElementById("adminLoginForm").classList.toggle("hidden", state.adminAuthed);
+      document.getElementById("adminDashboard").classList.toggle("hidden", !state.adminAuthed);
+      if (state.adminAuthed) renderAdminPanel();
+      openModal(adminModal);
+    };
+
+    document.getElementById("adminLoginForm").onsubmit = (e) => {
+      e.preventDefault();
+      const pass = document.getElementById("adminPasswordInput").value;
+      if (pass !== ADMIN_PASS) {
+        showToast("არასწორი პაროლი!");
+        return;
+      }
+      state.adminAuthed = true;
+      renderOrdersVisibility();
+      document.getElementById("adminPasswordInput").value = "";
+      document.getElementById("adminLoginForm").classList.add("hidden");
+      document.getElementById("adminDashboard").classList.remove("hidden");
+      renderAdminPanel();
+    };
+
+    document.querySelectorAll(".admin-tab").forEach(btn => {
+      btn.onclick = () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".admin-tab").forEach(b => {
+          const active = b.dataset.tab === tab;
+          b.classList.toggle("bg-purple-600", active);
+          b.classList.toggle("bg-white/5", !active);
+        });
+        document.getElementById("adminDepositsTab").classList.toggle("hidden", tab !== "deposits");
+        document.getElementById("adminOrdersTab").classList.toggle("hidden", tab !== "orders");
+        document.getElementById("adminProductsTab").classList.toggle("hidden", tab !== "products");
+      };
+    });
+
+    document.getElementById("addProductForm").onsubmit = (e) => {
+      e.preventDefault();
+      const title = document.getElementById("newProdTitle").value.trim();
+      const cat = document.getElementById("newProdCat").value;
+      const priceGel = Number(document.getElementById("newProdPrice").value);
+      if (!title || Number.isNaN(priceGel) || priceGel <= 0) return;
+
+      PRODUCTS.unshift({
+        id: Date.now(),
+        title,
+        cat,
+        banner: "from-[#6d28d9] via-[#4f46e5] to-[#16141d]",
+        perk: cat === "Robux" ? "Gamepass · Instant" : "Trade · Instant",
+        stock: "მარაგშია",
+        desc: `${cat} ნივთი rostuff-ისგან.`,
+        priceUsd: priceGel / USD_TO_GEL
+      });
+      e.target.reset();
+      saveState();
+      renderProducts();
+      renderAdminPanel();
+      showToast("პროდუქტი დაემატა");
+    };
+
+    document.getElementById("searchInput").oninput = (e) => {
+      state.search = e.target.value;
+      renderProducts();
+    };
+
+    document.getElementById("sortSelect").onchange = (e) => {
+      state.sort = e.target.value;
+      renderProducts();
+    };
+
+    document.getElementById("clearFiltersBtn").onclick = () => {
+      state.category = "ყველა";
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      renderCategories();
+      renderPopularGames();
+      renderProducts();
+    };
+
+    document.getElementById("logoReset").onclick = () => {
+      state.category = "ყველა";
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      renderCategories();
+      renderPopularGames();
+      renderProducts();
+    };
+
+    document.getElementById("closeProductModal").onclick = closeOverlays;
+    document.getElementById("closeCartBtn").onclick = closeOverlays;
+    document.getElementById("closeCheckoutModal").onclick = closeOverlays;
+    document.getElementById("closeDepositModal").onclick = closeOverlays;
+    document.getElementById("closeOrdersModal").onclick = closeOverlays;
+    document.getElementById("closeAccountModal").onclick = closeOverlays;
+    document.getElementById("closeAdminModal").onclick = closeOverlays;
+    backdrop.onclick = closeOverlays;
+
+    Object.assign(state, {
+      balanceGel: 0,
+      deposits: [],
+      chat: [],
+      orders: [],
+      users: [],
+      seenUsers: [],
+      currentUserEmail: "",
+      adminAuthed: false,
+      pendingDepositCode: ""
+    });
+    loadSavedState();
+    const initialUser = getCurrentUser();
+    if (initialUser) recordSeenUser(initialUser);
+    generateDepositCode();
+    renderBalance();
+    renderAccountButton();
+    renderOrdersVisibility();
+    renderCategories();
+    renderPopularGames();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
